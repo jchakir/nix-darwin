@@ -1,4 +1,4 @@
-{ config, userConfig, ... }:
+{ config, pkgs, userConfig, ... }:
 
 {
   programs.direnv = {
@@ -11,8 +11,9 @@
     email = userConfig.git.email;
   };
 
+  # nixpkgs' ghostty is Linux-only; ghostty-bin is the macOS build.
   programs.ghostty = {
-    package = null;
+    package = pkgs.ghostty-bin;
     clearDefaultKeybinds = false;
     settings = {
       background = "000000";

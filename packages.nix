@@ -62,7 +62,6 @@
     brews = [ ];
     casks = [
       "the-unarchiver"
-      "ghostty"
       "obsidian"
       "brave-browser"
       "spotify"
