@@ -1,7 +1,7 @@
-{ inputs, pkgs, userConfig, packagesFile, ... }:
+{ inputs, pkgs, fast, userConfig, packagesFile, ... }:
 
 let
-  packages = import packagesFile { inherit pkgs; };
+  packages = import packagesFile { inherit pkgs fast; };
   brew = packages.homebrew;
 in
 {

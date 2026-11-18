@@ -1,4 +1,4 @@
-{ lib, pkgs, packagesFile, ... }:
+{ lib, pkgs, fast, packagesFile, ... }:
 
 {
   imports = [
@@ -14,6 +14,6 @@
 
   # programs.<name>.enable for every `homeTools` entry in packages.nix.
   programs = lib.genAttrs
-    (import packagesFile { inherit pkgs; }).homeTools
+    (import packagesFile { inherit pkgs fast; }).homeTools
     (_: { enable = true; });
 }

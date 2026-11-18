@@ -1,6 +1,18 @@
-{ config, pkgs, userConfig, ... }:
+{ config, fast, userConfig, ... }:
 
 {
+  # Fast-moving tools come from their own nixpkgs input (see packages.nix):
+  # `nix flake update nixpkgs-toolchains` moves go, uv, bun and pnpm;
+  # `nix flake update nixpkgs-clis` moves typst and claude-code;
+  # `nix flake update nixpkgs-terminal` moves neovim, zellij, oh-my-posh and ghostty.
+  programs.go.package = fast.toolchains.go;
+  programs.uv.package = fast.toolchains.uv;
+  programs.bun.package = fast.toolchains.bun;
+  programs.claude-code.package = fast.clis.claude-code;
+  programs.neovim.package = fast.terminal.neovim-unwrapped;
+  programs.zellij.package = fast.terminal.zellij;
+  programs.oh-my-posh.package = fast.terminal.oh-my-posh;
+
   programs.direnv = {
     nix-direnv.enable = true;
     config.global.hide_env_diff = true;
@@ -13,7 +25,7 @@
 
   # nixpkgs' ghostty is Linux-only; ghostty-bin is the macOS build.
   programs.ghostty = {
-    package = pkgs.ghostty-bin;
+    package = fast.terminal.ghostty-bin;
     clearDefaultKeybinds = false;
     settings = {
       background = "000000";

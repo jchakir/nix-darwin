@@ -18,7 +18,7 @@ home/              user side (Home Manager)
 ```
 
 `flake.nix` builds `darwinConfigurations.<hostname>` from `./darwin` and passes
-`inputs`, `self`, `userConfig`, `system`, `repoPath` and `packagesFile` to the
+`inputs`, `self`, `userConfig`, `system`, `repoPath`, `fast` and `packagesFile` to the
 system modules and, through `extraSpecialArgs`, to Home Manager. No file is
 named after the host.
 
@@ -47,6 +47,25 @@ sudo darwin-rebuild switch --flake ~/nix-darwin#<hostname>
 `<hostname>` is `hostname` in `user-config.nix`. Flakes only see files that git
 tracks: `git add -N <new file>` before building.
 
+## Package sources
+
+`nixpkgs` is the base (nixpkgs-unstable): everything not in a group below. Tools that
+release often come from their own nixpkgs-unstable input, one per group, so one
+group updates without moving the rest:
+
+| Input | Packages | Update |
+|---|---|---|
+| `nixpkgs` | everything else | `nix flake update nixpkgs` |
+| `nixpkgs-toolchains` | go, uv, bun, pnpm | `nix flake update nixpkgs-toolchains` |
+| `nixpkgs-clis` | typst, claude-code | `nix flake update nixpkgs-clis` |
+| `nixpkgs-containers` | podman, podman-compose | `nix flake update nixpkgs-containers` |
+| `nixpkgs-terminal` | ghostty-bin, neovim, zellij, oh-my-posh | `nix flake update nixpkgs-terminal` |
+
+A bare `nix flake update` moves every input, so name the one you want. The groups
+are the `fast` attribute set in `flake.nix`; `packages.nix` lists the system
+packages of each group (`fastSystem`) and `home/programs.nix` sets the package of
+each Home Manager tool.
+
 ## Placement rule
 
 Written at the top of [packages.nix](packages.nix):
@@ -54,6 +73,8 @@ Written at the top of [packages.nix](packages.nix):
 - a tool with no Home Manager module in this repo goes to `system`;
 - a tool that has a Home Manager module goes to `homeTools` (switched on as
   `programs.<name>.enable`; settings stay in `home/programs.nix` and `home/<tool>/`);
+- a tool that updates often goes to its group: `fastSystem` for `system` tools,
+  `programs.<name>.package = fast.<group>.<pkg>` in `home/programs.nix` for `homeTools`;
 - a GUI app goes to `homebrew.casks`;
 - a font goes to `fonts`;
 - a command-line tool that cannot be substituted from the Nix cache goes to
