@@ -17,7 +17,7 @@
     clearDefaultKeybinds = false;
     settings = {
       background = "000000";
-      font-size = 17;
+      font-size = 21;
     };
   };
 
