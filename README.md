@@ -58,7 +58,7 @@ group updates without moving the rest:
 | `nixpkgs` | everything else | `nix flake update nixpkgs` |
 | `nixpkgs-toolchains` | go, uv, bun, pnpm | `nix flake update nixpkgs-toolchains` |
 | `nixpkgs-clis` | typst, claude-code | `nix flake update nixpkgs-clis` |
-| `nixpkgs-containers` | podman, podman-compose | `nix flake update nixpkgs-containers` |
+| `nixpkgs-containers` | podman, docker-compose | `nix flake update nixpkgs-containers` |
 | `nixpkgs-terminal` | ghostty-bin, neovim, zellij, oh-my-posh | `nix flake update nixpkgs-terminal` |
 
 A bare `nix flake update` moves every input, so name the one you want. The groups
