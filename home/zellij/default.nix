@@ -2,9 +2,9 @@
 
 {
   programs.zellij = {
-    enableZshIntegration = true;
-    attachExistingSession = false;
-    exitShellOnExit = false;
+    # Explicit: Home Manager defaults this to home.shell.enableZshIntegration (true),
+    # which would start Zellij in every new zsh.
+    enableZshIntegration = false;
 
     settings = {
       pane_frames = false;
