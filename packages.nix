@@ -79,6 +79,7 @@
       "telegram"
       "whatsapp"
       "vorssaint"
+      "t3-code"
     ];
     cleanup = "uninstall";
   };
