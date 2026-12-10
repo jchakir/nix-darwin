@@ -1,4 +1,4 @@
-{ config, fast, userConfig, ... }:
+{ config, pkgs, fast, userConfig, ... }:
 
 {
   # Fast-moving tools come from their own nixpkgs input (see packages.nix):
@@ -11,7 +11,21 @@
   programs.go.env.GOTOOLCHAIN = "go1.27.4+auto";
   programs.uv.package = fast.toolchains.uv;
   programs.bun.package = fast.toolchains.bun;
-  programs.claude-code.package = fast.clis.claude-code;
+  # GUI apps launched from the Dock (T3 Code) lack NIX_SSL_CERT_FILE, and the
+  # nixpkgs claude wrapper only falls back to it, so TLS fails there. Default it.
+  # Keep pname/version: the home-manager module checks the version.
+  programs.claude-code.package =
+    let base = fast.clis.claude-code; in
+    pkgs.symlinkJoin {
+      pname = "claude-code";
+      inherit (base) version meta;
+      paths = [ base ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/claude \
+          --set-default NODE_EXTRA_CA_CERTS /etc/ssl/certs/ca-certificates.crt
+      '';
+    };
   programs.neovim.package = fast.terminal.neovim-unwrapped;
   programs.zellij.package = fast.terminal.zellij;
   programs.oh-my-posh.package = fast.terminal.oh-my-posh;
