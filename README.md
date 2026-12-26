@@ -24,9 +24,9 @@ named after the host.
 
 Values that sit outside `user-config.nix`, on purpose: `system`
 (`aarch64-darwin`) and `repoPath` (the home directory plus `/nix-darwin`) in
-`flake.nix`, and the `~/.ssh/` prefix in `home/ssh`. The checkout must live at
-`~/nix-darwin`: `repoPath` feeds the Neovim link, and the `zshrc` alias finds
-the repo through that link.
+`flake.nix`, and the `~/.ssh/` prefix in `home/ssh` and `home/programs.nix`. The
+checkout must live at `~/nix-darwin`: `repoPath` feeds the Neovim link, and the
+`zshrc` alias finds the repo through that link.
 
 ## Rebuild
 
@@ -98,3 +98,6 @@ by hand:
    there first.
 3. A switch never upgrades casks. Most apps update themselves; for the rest run
    `brew upgrade --cask --greedy`.
+4. Commits are signed with the key named by `ssh.github` in `user-config.nix`.
+   After a restart, load it with `ssh-add ~/.ssh/<key>`; until then, commits made
+   without a terminal (agents, GUI apps) fail.

@@ -41,6 +41,11 @@
   };
 
   programs.git = {
+    signing = {
+      format = "ssh";
+      key = "~/.ssh/${userConfig.ssh.github}.pub";
+      signByDefault = true;
+    };
     settings = {
       user = {
         name = userConfig.git.name;
@@ -49,6 +54,8 @@
       init.defaultBranch = "main";
       push.autoSetupRemote = true;
       fetch.prune = true;
+      # signByDefault covers tags too, and a signed `git tag v1` asks for a message.
+      tag.gpgSign = false;
     };
     ignores = [
       ".DS_Store"
