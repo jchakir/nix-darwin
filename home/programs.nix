@@ -43,9 +43,20 @@
     config.global.hide_env_diff = true;
   };
 
-  programs.git.settings.user = {
-    name = userConfig.git.name;
-    email = userConfig.git.email;
+  programs.git = {
+    settings = {
+      user = {
+        name = userConfig.git.name;
+        email = userConfig.git.email;
+      };
+      init.defaultBranch = "main";
+      push.autoSetupRemote = true;
+      fetch.prune = true;
+    };
+    ignores = [
+      ".DS_Store"
+      ".direnv/"
+    ];
   };
 
   # nixpkgs' ghostty is Linux-only; ghostty-bin is the macOS build.
