@@ -14,8 +14,6 @@ in
     latt = "eza -a --tree --icons --level=3 ${ezaTreeExcl}";
 
     cat = "bat --paging=never";
-    grep = "rg";
-    find = "fd";
     top = "btop";
 
     # Opens home/zsh/ through the ~/.config/nvim link into the repo
