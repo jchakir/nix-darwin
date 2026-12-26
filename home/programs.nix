@@ -12,9 +12,6 @@
   # `nix flake update nixpkgs-clis` moves typst and claude-code;
   # `nix flake update nixpkgs-terminal` moves neovim, zellij, oh-my-posh and ghostty.
   programs.go.package = fast.toolchains.go;
-  # Nixpkgs lags Go point releases; "+auto" downloads go1.27.4 on demand until the
-  # package catches up, and still honours newer `toolchain` lines in go.mod.
-  programs.go.env.GOTOOLCHAIN = "go1.27.4+auto";
   programs.uv.package = fast.toolchains.uv;
   programs.bun.package = fast.toolchains.bun;
   # GUI apps launched from the Dock (T3 Code) lack NIX_SSL_CERT_FILE, and the
