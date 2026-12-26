@@ -40,10 +40,7 @@
       };
     in
     {
-      # x86_64-linux is the GitHub runner (.github/workflows/check.yml).
-      formatter = inputs.nixpkgs.lib.genAttrs [ system "x86_64-linux" ] (
-        s: inputs.nixpkgs.legacyPackages.${s}.nixfmt-tree
-      );
+      formatter.${system} = inputs.nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
       # `nix flake check` does not look inside darwinConfigurations by itself.
       checks.${system}.system = self.darwinConfigurations.${userConfig.hostname}.system;

@@ -47,8 +47,8 @@ sudo darwin-rebuild switch --flake ~/nix-darwin#<hostname>
 `<hostname>` is `hostname` in `user-config.nix`. Flakes only see files that git
 tracks: `git add -N <new file>` before building.
 
-`nix fmt` formats the Nix files. On every push, GitHub Actions checks the
-formatting and that the configuration evaluates (it does not build it).
+`nix fmt` formats the Nix files. `nix flake check --no-build` checks that the
+configuration evaluates.
 
 Garbage collection runs weekly and deletes system generations older than 30 days,
 so that is how far back a rollback can go.
