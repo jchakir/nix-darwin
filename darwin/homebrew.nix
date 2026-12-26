@@ -16,9 +16,9 @@ in
 
   nix-homebrew = {
     enable = true;
-    enableRosetta = true;
     user = userConfig.user;
     autoMigrate = true;
+    extraEnv.HOMEBREW_NO_ANALYTICS = "1";
   };
 
   # Taps, brews, casks and the cleanup mode come from packages.nix.
