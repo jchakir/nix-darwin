@@ -13,8 +13,8 @@
 
   # Early block, ahead of everything else Home Manager writes into .zshrc.
   programs.zsh.initContent = lib.mkBefore ''
-    # pnpm keeps binaries directly in $PNPM_HOME (no /bin).
-    [[ -d $PNPM_HOME ]] && path=("$PNPM_HOME" $path)
+    # No -d guard: pnpm refuses `add -g` until its bin directory is on PATH.
+    path=("$PNPM_HOME/bin" $path)
     # Appended so a stale ~/.bun/bin/bun cannot shadow the Nix bun.
     path+=("$BUN_INSTALL/bin")
 
