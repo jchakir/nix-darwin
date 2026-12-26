@@ -1,4 +1,9 @@
-{ config, lib, repoPath, ... }:
+{
+  config,
+  lib,
+  repoPath,
+  ...
+}:
 
 let
   nvimConfig = "${repoPath}/home/nvim/config";

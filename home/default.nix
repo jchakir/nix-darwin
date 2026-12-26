@@ -1,4 +1,10 @@
-{ lib, pkgs, fast, packagesFile, ... }:
+{
+  lib,
+  pkgs,
+  fast,
+  packagesFile,
+  ...
+}:
 
 {
   imports = [
@@ -13,7 +19,7 @@
   home.stateVersion = "26.05";
 
   # programs.<name>.enable for every `homeTools` entry in packages.nix.
-  programs = lib.genAttrs
-    (import packagesFile { inherit pkgs fast; }).homeTools
-    (_: { enable = true; });
+  programs = lib.genAttrs (import packagesFile { inherit pkgs fast; }).homeTools (_: {
+    enable = true;
+  });
 }

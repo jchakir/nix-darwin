@@ -9,24 +9,35 @@ let
   text = config.programs.zsh.initContent;
 
   # Offset of the first occurrence of `needle` in the generated text, or null.
-  indexOf = needle:
+  indexOf =
+    needle:
     let
       parts = lib.splitString needle text;
     in
     if lib.length parts < 2 then null else lib.stringLength (lib.head parts);
 
   stages = map (s: s // { pos = indexOf s.needle; }) [
-    { name = "compinit"; needle = "autoload -Uz compinit"; }
-    { name = "fzf-tab"; needle = "fzf-tab.plugin.zsh"; }
-    { name = "zsh-autosuggestions"; needle = "zsh-autosuggestions.zsh"; }
-    { name = "fast-syntax-highlighting"; needle = "fast-syntax-highlighting.plugin.zsh"; }
+    {
+      name = "compinit";
+      needle = "autoload -Uz compinit";
+    }
+    {
+      name = "fzf-tab";
+      needle = "fzf-tab.plugin.zsh";
+    }
+    {
+      name = "zsh-autosuggestions";
+      needle = "zsh-autosuggestions.zsh";
+    }
+    {
+      name = "fast-syntax-highlighting";
+      needle = "fast-syntax-highlighting.plugin.zsh";
+    }
   ];
 
   pairs = lib.zipLists (lib.init stages) (lib.tail stages);
 
-  outOfOrder = lib.filter
-    (p: p.fst.pos == null || p.snd.pos == null || p.fst.pos >= p.snd.pos)
-    pairs;
+  outOfOrder = lib.filter (p: p.fst.pos == null || p.snd.pos == null || p.fst.pos >= p.snd.pos) pairs;
 in
 {
   assertions = [

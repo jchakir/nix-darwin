@@ -37,7 +37,10 @@
   fastSystem = {
     toolchains = with fast.toolchains; [ pnpm ];
     clis = with fast.clis; [ typst ];
-    containers = with fast.containers; [ podman docker-compose ];
+    containers = with fast.containers; [
+      podman
+      docker-compose
+    ];
   };
 
   fonts = [ pkgs.font-awesome ];

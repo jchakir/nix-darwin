@@ -1,4 +1,10 @@
-{ config, pkgs, fast, userConfig, ... }:
+{
+  config,
+  pkgs,
+  fast,
+  userConfig,
+  ...
+}:
 
 {
   # Fast-moving tools come from their own nixpkgs input (see packages.nix):
@@ -15,7 +21,9 @@
   # nixpkgs claude wrapper only falls back to it, so TLS fails there. Default it.
   # Keep pname/version: the home-manager module checks the version.
   programs.claude-code.package =
-    let base = fast.clis.claude-code; in
+    let
+      base = fast.clis.claude-code;
+    in
     pkgs.symlinkJoin {
       pname = "claude-code";
       inherit (base) version meta;
@@ -59,13 +67,21 @@
 
   programs.fzf = {
     enableZshIntegration = true; # sources key-bindings.zsh and completion.zsh (HM order 910)
-    defaultOptions = [ "--height 40%" "--layout=reverse" "--border" "--info=inline" ];
+    defaultOptions = [
+      "--height 40%"
+      "--layout=reverse"
+      "--border"
+      "--info=inline"
+    ];
     defaultCommand = "fd --type f --hidden --follow --exclude .git";
     fileWidget.command = config.programs.fzf.defaultCommand; # FZF_CTRL_T_COMMAND
   };
 
   programs.zoxide = {
     enableZshIntegration = true;
-    options = [ "--cmd" "cd" ]; # replaces `alias cd=z`, gives `cdi`
+    options = [
+      "--cmd"
+      "cd"
+    ]; # replaces `alias cd=z`, gives `cdi`
   };
 }

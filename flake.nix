@@ -18,14 +18,20 @@
     nixpkgs-terminal.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   };
 
-  outputs = inputs@{ self, nix-darwin, ... }:
+  outputs =
+    inputs@{ self, nix-darwin, ... }:
     let
       system = "aarch64-darwin";
       userConfig = import ./user-config.nix;
       # Where this checkout lives: feeds the Neovim link, which the zshrc alias follows.
       repoPath = "${userConfig.home}/nix-darwin";
       # One package set per fast-moving group, each from its own input.
-      fastPkgs = input: import input { inherit system; config.allowUnfree = true; };
+      fastPkgs =
+        input:
+        import input {
+          inherit system;
+          config.allowUnfree = true;
+        };
       fast = {
         toolchains = fastPkgs inputs.nixpkgs-toolchains;
         clis = fastPkgs inputs.nixpkgs-clis;
@@ -41,7 +47,14 @@
 
       darwinConfigurations.${userConfig.hostname} = nix-darwin.lib.darwinSystem {
         specialArgs = {
-          inherit inputs self userConfig system repoPath fast;
+          inherit
+            inputs
+            self
+            userConfig
+            system
+            repoPath
+            fast
+            ;
           packagesFile = ./packages.nix;
         };
         modules = [

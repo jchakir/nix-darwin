@@ -7,7 +7,10 @@ in
   programs.zsh = {
     autosuggestion = {
       enable = true; # sourced at order 700
-      strategy = [ "history" "completion" ];
+      strategy = [
+        "history"
+        "completion"
+      ];
     };
 
     fastSyntaxHighlighting.enable = true; # sourced at order 1200
@@ -17,12 +20,32 @@ in
     # Sourced straight from the oh-my-zsh package (order 900): no framework, no
     # second compinit. The two lib files are helpers for git and copypath.
     plugins = [
-      { name = "omz-lib-git"; src = "${omz}/lib"; file = "git.zsh"; }
-      { name = "omz-lib-clipboard"; src = "${omz}/lib"; file = "clipboard.zsh"; }
-      { name = "git"; src = "${omz}/plugins/git"; }
-      { name = "sudo"; src = "${omz}/plugins/sudo"; }
-      { name = "extract"; src = "${omz}/plugins/extract"; }
-      { name = "copypath"; src = "${omz}/plugins/copypath"; }
+      {
+        name = "omz-lib-git";
+        src = "${omz}/lib";
+        file = "git.zsh";
+      }
+      {
+        name = "omz-lib-clipboard";
+        src = "${omz}/lib";
+        file = "clipboard.zsh";
+      }
+      {
+        name = "git";
+        src = "${omz}/plugins/git";
+      }
+      {
+        name = "sudo";
+        src = "${omz}/plugins/sudo";
+      }
+      {
+        name = "extract";
+        src = "${omz}/plugins/extract";
+      }
+      {
+        name = "copypath";
+        src = "${omz}/plugins/copypath";
+      }
     ];
 
     # Set before the plugins are sourced (order 540).

@@ -1,4 +1,11 @@
-{ inputs, userConfig, packagesFile, repoPath, fast, ... }:
+{
+  inputs,
+  userConfig,
+  packagesFile,
+  repoPath,
+  fast,
+  ...
+}:
 
 {
   imports = [ inputs.home-manager.darwinModules.home-manager ];
@@ -12,7 +19,15 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
-    extraSpecialArgs = { inherit inputs userConfig packagesFile repoPath fast; };
+    extraSpecialArgs = {
+      inherit
+        inputs
+        userConfig
+        packagesFile
+        repoPath
+        fast
+        ;
+    };
     users.${userConfig.user} = import ../home;
   };
 }

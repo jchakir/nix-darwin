@@ -1,4 +1,9 @@
-{ self, userConfig, system, ... }:
+{
+  self,
+  userConfig,
+  system,
+  ...
+}:
 
 {
   imports = [

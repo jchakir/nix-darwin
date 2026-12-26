@@ -1,4 +1,11 @@
-{ inputs, pkgs, fast, userConfig, packagesFile, ... }:
+{
+  inputs,
+  pkgs,
+  fast,
+  userConfig,
+  packagesFile,
+  ...
+}:
 
 let
   packages = import packagesFile { inherit pkgs fast; };
