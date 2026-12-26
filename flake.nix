@@ -34,6 +34,11 @@
       };
     in
     {
+      formatter.${system} = inputs.nixpkgs.legacyPackages.${system}.nixfmt-tree;
+
+      # `nix flake check` does not look inside darwinConfigurations by itself.
+      checks.${system}.system = self.darwinConfigurations.${userConfig.hostname}.system;
+
       darwinConfigurations.${userConfig.hostname} = nix-darwin.lib.darwinSystem {
         specialArgs = {
           inherit inputs self userConfig system repoPath fast;
