@@ -47,6 +47,12 @@ sudo darwin-rebuild switch --flake ~/nix-darwin#<hostname>
 `<hostname>` is `hostname` in `user-config.nix`. Flakes only see files that git
 tracks: `git add -N <new file>` before building.
 
+`nix fmt` formats the Nix files. On every push, GitHub Actions checks the
+formatting and that the configuration evaluates (it does not build it).
+
+Garbage collection runs weekly and deletes system generations older than 30 days,
+so that is how far back a rollback can go.
+
 ## Package sources
 
 `nixpkgs` is the base (nixpkgs-unstable): everything not in a group below. Tools that
@@ -90,3 +96,5 @@ by hand:
 2. `homebrew.cleanup` is `"uninstall"`: a formula, cask or tap that
    `packages.nix` does not declare is removed on the next switch, so declare it
    there first.
+3. A switch never upgrades casks. Most apps update themselves; for the rest run
+   `brew upgrade --cask --greedy`.
